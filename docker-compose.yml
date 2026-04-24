@@ -1,0 +1,60 @@
+version: "3.9"
+
+services:
+  # ── FastAPI Backend ──────────────────────────────────────────────────────────
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: rl-cicd-backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data          # persist trained models + logs
+      - ./backend:/app            # hot-reload source
+    environment:
+      - PYTHONUNBUFFERED=1
+      - LOG_LEVEL=info
+    command: uvicorn api.server:app --host 0.0.0.0 --port 8000 --reload
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    restart: unless-stopped
+
+  # ── React Frontend ───────────────────────────────────────────────────────────
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: rl-cicd-frontend
+    ports:
+      - "3000:3000"
+    environment:
+      - REACT_APP_API_URL=http://localhost:8000
+      - CHOKIDAR_USEPOLLING=true
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+  # ── Training Worker (one-shot) ───────────────────────────────────────────────
+  trainer:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: rl-cicd-trainer
+    volumes:
+      - ./data:/app/data
+      - ./backend:/app
+    environment:
+      - PYTHONUNBUFFERED=1
+    command: python3 training/train.py
+    profiles:
+      - train     # only runs with: docker compose --profile train up trainer
+    restart: "no"
+
+volumes:
+  data:

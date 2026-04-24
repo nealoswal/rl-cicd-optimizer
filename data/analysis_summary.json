@@ -1,0 +1,38 @@
+{
+  "n_episodes": 50,
+  "final_avg_reward": 26.564166666666665,
+  "improvement_pct": 0.5883333333333312,
+  "total_time_saved_min": 31268.166666666668,
+  "defect_reduction_pct": 2.702702702702705,
+  "action_distribution": {
+    "skip": 1907,
+    "partial": 1788,
+    "full": 1305
+  },
+  "baseline_comparison": {
+    "rl_agent": {
+      "mean_reward": 33.879444444444474,
+      "std_reward": 17.04469814565644,
+      "mean_time_saved_sec": 48127.666666666664,
+      "mean_defects": 9.266666666666667
+    },
+    "always_full": {
+      "mean_reward": -4.5,
+      "std_reward": 4.349329450233296,
+      "mean_time_saved_sec": 0.0,
+      "mean_defects": 0.9
+    },
+    "always_partial": {
+      "mean_reward": 43.166666666666714,
+      "std_reward": 13.19616947787842,
+      "mean_time_saved_sec": 42000.0,
+      "mean_defects": 5.366666666666666
+    },
+    "risk_threshold": {
+      "mean_reward": 42.78777777777781,
+      "std_reward": 9.007514284210014,
+      "mean_time_saved_sec": 34972.666666666664,
+      "mean_defects": 3.1
+    }
+  }
+}

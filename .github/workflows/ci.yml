@@ -1,0 +1,127 @@
+name: RL CI/CD Optimizer — CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+
+jobs:
+  # ── Backend: lint + unit tests ───────────────────────────────────────────────
+  backend-test:
+    name: Backend Tests
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run environment tests
+        run: |
+          cd ..
+          python3 -c "
+          import sys; sys.path.insert(0, 'backend')
+          from env.cicd_env import CICDPipelineEnv
+          import numpy as np
+          env = CICDPipelineEnv(max_steps=10, seed=0)
+          s, _ = env.reset()
+          assert s.shape == (11,)
+          assert (s >= 0).all() and (s <= 1).all()
+          for i in range(10):
+              ns, r, t, tr, info = env.step(i % 3)
+          print('ENV: PASS')
+          "
+
+      - name: Run agent tests
+        run: |
+          cd ..
+          python3 -c "
+          import sys, numpy as np; sys.path.insert(0, 'backend')
+          from models.dqn_agent import DQNAgent
+          agent = DQNAgent(state_dim=11, action_dim=3, batch_size=16, buffer_size=200, seed=0)
+          for _ in range(100):
+              s = np.random.rand(11).astype(np.float32)
+              agent.store(s, np.random.randint(3), np.random.randn(), np.random.rand(11).astype(np.float32), False)
+          loss = agent.update()
+          assert loss is not None, 'update returned None'
+          agent.save('/tmp/test_model.json')
+          agent2 = DQNAgent(state_dim=11, action_dim=3)
+          agent2.load('/tmp/test_model.json')
+          q1 = agent.get_q_values(s)
+          q2 = agent2.get_q_values(s)
+          assert max(abs(a-b) for a,b in zip(q1,q2)) < 1e-5
+          print('AGENT: PASS')
+          "
+
+      - name: Run training smoke test
+        run: |
+          cd ..
+          python3 -c "
+          import sys; sys.path.insert(0, 'backend')
+          from training.train import train
+          import os; os.makedirs('data', exist_ok=True)
+          results = train(n_episodes=20, max_steps=50, verbose=False, checkpoint_dir='data')
+          assert results['best_reward'] > -1000
+          assert len(results['training']['episode_rewards']) == 20
+          print('TRAINING: PASS')
+          "
+
+  # ── Frontend: build check ────────────────────────────────────────────────────
+  frontend-build:
+    name: Frontend Build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build production bundle
+        run: npm run build
+        env:
+          REACT_APP_API_URL: http://localhost:8000
+          CI: false
+
+      - name: Check bundle size
+        run: du -sh build/
+
+  # ── Docker build check ───────────────────────────────────────────────────────
+  docker-build:
+    name: Docker Build
+    runs-on: ubuntu-latest
+    needs: [backend-test]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build backend image
+        run: docker build -t rl-cicd-backend ./backend
+
+      - name: Test backend container health
+        run: |
+          docker run -d --name test-backend -p 8000:8000 rl-cicd-backend
+          sleep 5
+          curl -f http://localhost:8000/health || (docker logs test-backend && exit 1)
+          docker stop test-backend

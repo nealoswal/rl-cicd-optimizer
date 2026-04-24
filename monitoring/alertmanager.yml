@@ -1,0 +1,24 @@
+global:
+  resolve_timeout: 5m
+
+route:
+  group_by: ['alertname', 'team']
+  group_wait: 30s
+  group_interval: 5m
+  repeat_interval: 12h
+  receiver: 'default'
+
+receivers:
+  - name: 'default'
+    # Configure your notification channel here:
+    # webhook_configs:
+    #   - url: 'https://hooks.slack.com/services/...'
+    # email_configs:
+    #   - to: 'alerts@yourcompany.com'
+    #     from: 'alertmanager@yourcompany.com'
+    #     smarthost: 'smtp.yourcompany.com:587'
+
+inhibit_rules:
+  - source_matchers: [severity="critical"]
+    target_matchers: [severity="warning"]
+    equal: ['alertname']

@@ -1,0 +1,50 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+pip-log.txt
+*.egg-info/
+dist/
+build/
+
+# Data — keep structure, ignore generated files
+data/logs/
+data/experiments/
+data/*.jsonl
+
+# Keep trained models (comment out if repo is too large)
+# data/*.json
+
+# Node / React
+node_modules/
+frontend/build/
+frontend/.env.local
+npm-debug.log*
+yarn-error.log
+
+# Environment
+.env
+.env.local
+.env.production
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Docker
+.docker/
+
+# Test artifacts
+.pytest_cache/
+htmlcov/
+.coverage
+coverage.xml

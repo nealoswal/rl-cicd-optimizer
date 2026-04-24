@@ -1,0 +1,193 @@
+{
+  "metadata": {
+    "model_path": "data/best_model.json",
+    "n_episodes": 5,
+    "env": "CICDPipelineEnv(max_steps=200)",
+    "timestamp": "2026-04-18T10:22:30.277882"
+  },
+  "policy_metrics": {
+    "dqn_agent": {
+      "mean_reward": 84.98333333333352,
+      "std_reward": 15.768453034813296,
+      "median_reward": 81.30000000000024,
+      "min_reward": 63.95000000000009,
+      "max_reward": 107.11666666666694,
+      "mean_defects": 7.6,
+      "total_defects": 38,
+      "mean_time_saved_sec": 73790.0,
+      "total_time_saved_min": 6149.166666666667,
+      "action_distribution": {
+        "skip": 0.221,
+        "partial": 0.568,
+        "full": 0.211
+      },
+      "mean_step_reward": 0.4249166666666666,
+      "mean_risk_encountered": 0.40558069355553017,
+      "episode_rewards": [
+        107.11666666666694,
+        74.15000000000018,
+        63.95000000000009,
+        98.40000000000018,
+        81.30000000000024
+      ]
+    },
+    "always_full": {
+      "mean_reward": -12.0,
+      "std_reward": 5.0990195135927845,
+      "median_reward": -10.0,
+      "min_reward": -20.0,
+      "max_reward": -5.0,
+      "mean_defects": 2.4,
+      "total_defects": 12,
+      "mean_time_saved_sec": 0.0,
+      "total_time_saved_min": 0.0,
+      "action_distribution": {
+        "skip": 0.0,
+        "partial": 0.0,
+        "full": 1.0
+      },
+      "mean_step_reward": -0.06,
+      "mean_risk_encountered": 0.40879307364206763,
+      "episode_rewards": [
+        -10.0,
+        -20.0,
+        -5.0,
+        -15.0,
+        -10.0
+      ]
+    },
+    "always_partial": {
+      "mean_reward": 91.00000000000027,
+      "std_reward": 23.108440016582648,
+      "median_reward": 85.00000000000031,
+      "min_reward": 70.00000000000027,
+      "max_reward": 135.00000000000017,
+      "mean_defects": 9.8,
+      "total_defects": 49,
+      "mean_time_saved_sec": 84000.0,
+      "total_time_saved_min": 7000.0,
+      "action_distribution": {
+        "skip": 0.0,
+        "partial": 1.0,
+        "full": 0.0
+      },
+      "mean_step_reward": 0.45499999999999996,
+      "mean_risk_encountered": 0.4063685955600813,
+      "episode_rewards": [
+        75.00000000000026,
+        90.00000000000034,
+        70.00000000000027,
+        135.00000000000017,
+        85.00000000000031
+      ]
+    },
+    "risk_threshold": {
+      "mean_reward": 77.74333333333352,
+      "std_reward": 8.363821561410301,
+      "median_reward": 79.41666666666688,
+      "min_reward": 65.40000000000009,
+      "max_reward": 90.20000000000024,
+      "mean_defects": 7.2,
+      "total_defects": 36,
+      "mean_time_saved_sec": 68246.0,
+      "total_time_saved_min": 5687.166666666667,
+      "action_distribution": {
+        "skip": 0.053,
+        "partial": 0.738,
+        "full": 0.209
+      },
+      "mean_step_reward": 0.3887166666666667,
+      "mean_risk_encountered": 0.4086702078417875,
+      "episode_rewards": [
+        90.20000000000024,
+        79.41666666666688,
+        72.5000000000002,
+        65.40000000000009,
+        81.20000000000019
+      ]
+    },
+    "random": {
+      "mean_reward": 39.58666666666672,
+      "std_reward": 18.4417895010219,
+      "median_reward": 39.86666666666681,
+      "min_reward": 18.049999999999983,
+      "max_reward": 72.25000000000011,
+      "mean_defects": 14.0,
+      "total_defects": 70,
+      "mean_time_saved_sec": 65752.0,
+      "total_time_saved_min": 5479.333333333333,
+      "action_distribution": {
+        "skip": 0.328,
+        "partial": 0.322,
+        "full": 0.35
+      },
+      "mean_step_reward": 0.19793333333333335,
+      "mean_risk_encountered": 0.4056441846585367,
+      "episode_rewards": [
+        26.650000000000006,
+        18.049999999999983,
+        39.86666666666681,
+        41.11666666666671,
+        72.25000000000011
+      ]
+    }
+  },
+  "risk_stratified": {
+    "dqn_agent": {
+      "low_risk": {
+        "mean_reward": 0.24912222222222222,
+        "defect_rate": 0.026,
+        "n_samples": 1500
+      },
+      "medium_risk": {
+        "mean_reward": 0.03352222222222224,
+        "defect_rate": 0.07933333333333334,
+        "n_samples": 1500
+      },
+      "high_risk": {
+        "mean_reward": -0.23381111111111108,
+        "defect_rate": 0.152,
+        "n_samples": 1500
+      }
+    },
+    "risk_threshold": {
+      "low_risk": {
+        "mean_reward": 0.5743666666666666,
+        "defect_rate": 0.07533333333333334,
+        "n_samples": 1500
+      },
+      "medium_risk": {
+        "mean_reward": 0.2586,
+        "defect_rate": 0.02266666666666667,
+        "n_samples": 1500
+      },
+      "high_risk": {
+        "mean_reward": -0.13333333333333333,
+        "defect_rate": 0.02666666666666667,
+        "n_samples": 1500
+      }
+    },
+    "always_full": {
+      "low_risk": {
+        "mean_reward": -0.02666666666666667,
+        "defect_rate": 0.005333333333333333,
+        "n_samples": 1500
+      },
+      "medium_risk": {
+        "mean_reward": -0.06,
+        "defect_rate": 0.012,
+        "n_samples": 1500
+      },
+      "high_risk": {
+        "mean_reward": -0.13333333333333333,
+        "defect_rate": 0.02666666666666667,
+        "n_samples": 1500
+      }
+    }
+  },
+  "summary": {
+    "rl_vs_always_full_pct": 808.2,
+    "rl_time_saved_per_ep_sec": 73790.0,
+    "rl_defects_per_ep": 7.6
+  }
+}
